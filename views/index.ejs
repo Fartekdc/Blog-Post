@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= locals.title %></title>
+    <meta name="description" content="<%= locals.description %>">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <script type="text/javascript" defer src="/javascript/script.js"></script>
+</head>
+<body>
+     <%- include("partials/search") %>
+    <div class="container">
+        <%- include("partials/header") %>
+        <main class="main">
+             <div class="author">
+    <h1 class="author_heading">Hi i'm Fartek</h1>
+    <p class="author_body">web development and content creator</p>
+   </div>
+   <img src="../images/i-m-zion-LJUaTzKtFNc-unsplash (1).jpg" alt="gadget tools on table" class="hero-page" width="681" height="328">
+
+   <section class="article">
+    <h2 class="articles_heading">Latest post</h2>
+    
+    <ul class="article-ul">
+        <% data.forEach(post => { %>
+         <li>
+           <a href="/content/<%= post._id %>" >
+            <span><%= post.title %></span>
+             <span class="article-list_date"><%= post.createAt.toDateString() %></span>
+           </a>
+        </li>
+        <% }) %>
+        
+       
+    </ul>
+
+   <% if (nextPage !== null) { %>
+    <a href="/?page=<%= nextPage %>" class="pagination">View old post</a>
+   <% } %>
+     
+
+
+    
+   </section>
+
+        </main>
+
+       
+    <%- include("partials/footer") %>
+    </div>
+   
+    
+</body>
+</html>

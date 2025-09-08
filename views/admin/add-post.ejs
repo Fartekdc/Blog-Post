@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= locals.title %></title>
+    <meta name="description" content="<%= locals.description %>">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <script type="text/javascript" defer src="/javascript/script.js"></script>
+</head>
+<body>
+    <%- include('../partials/header_admin') %>
+    <a href="/dashboard">&larr;Back</a>
+    <div class="admin-title">
+        <h2>Add new post</h2>
+         </div>
+
+        <form action="/add-post" method="POST">
+            <label for="title"><b>Title</b></label>
+            <input type="text" placeholder="post title" name="title">
+
+            <label for="body"><b>Content</b></label>
+           <textarea name="body" cols="50" rows="10"></textarea>
+
+           <input type="submit" value="Add" class="btn">
+        </form>
+   
+     <%- include('../partials/footer') %>
+</body>
+</html>
